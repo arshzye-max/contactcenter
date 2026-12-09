@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237fe36a'/%3E%3Cstop offset='.5' stop-color='%2322c58b'/%3E%3Cstop offset='1' stop-color='%230aa6c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='serif' font-weight='700'%3E%E8%91%B5%3C/text%3E%3C/svg%3E"
+    />
+    <title>Aoi — Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Shippori+Mincho+B1:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #0a3d5c;
+        --ink-soft: #1d5a7d;
+        --sky-top: #4fb3f2;
+        --sky-mid: #9fdcfb;
+        --sky-low: #d9f6ff;
+        --aqua: #17b6c9;
+        --leaf: #4fc93e;
+        --leaf-deep: #2e9e2b;
+        --glass: rgba(255, 255, 255, 0.62);
+        --glass-strong: rgba(255, 255, 255, 0.85);
+        --glass-line: rgba(255, 255, 255, 0.9);
+        --window-bar-1: #6fc3f7;
+        --window-bar-2: #1a86dd;
+        --focus: #0070c9;
+        --shadow: 0 18px 40px rgba(0, 90, 140, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #eaf9ff;
+          --ink-soft: #bfe6f5;
+          --sky-top: #063a63;
+          --sky-mid: #0a5d84;
+          --sky-low: #0d7d8c;
+          --glass: rgba(10, 60, 90, 0.55);
+          --glass-strong: rgba(12, 72, 105, 0.78);
+          --glass-line: rgba(160, 225, 255, 0.45);
+          --window-bar-1: #1a86dd;
+          --window-bar-2: #0a5cad;
+          --focus: #8fdcff;
+          --shadow: 0 18px 40px rgba(0, 20, 40, 0.5), inset 0 1px 0 rgba(190, 240, 255, 0.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Nunito", "Segoe UI", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+
+      /* ---------- Frutiger Aero scene: sky, clouds, grass hill ---------- */
+      .scene {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 55% 26% at 18% 12%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+          radial-gradient(ellipse 42% 20% at 82% 8%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+          radial-gradient(ellipse 38% 18% at 62% 30%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%),
+          radial-gradient(circle at 88% 4%, rgba(255, 255, 230, 0.95) 0%, rgba(255, 255, 200, 0.35) 12%, rgba(255, 255, 200, 0) 26%),
+          linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 72%, #c9f2d8 100%);
+      }
+      .scene::after {
+        /* rolling green hill along the bottom */
+        content: "";
+        position: absolute;
+        left: -25%;
+        right: -25%;
+        bottom: -38vh;
+        height: 58vh;
+        border-radius: 50% 50% 0 0;
+        background:
+          radial-gradient(ellipse 60% 45% at 30% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
+          linear-gradient(180deg, #8fe34f 0%, var(--leaf) 34%, var(--leaf-deep) 100%);
+        box-shadow: inset 0 6px 18px rgba(255, 255, 255, 0.55);
+      }
+      @media (prefers-color-scheme: dark) {
+        .scene::after {
+          background:
+            radial-gradient(ellipse 60% 45% at 30% 0%, rgba(190, 255, 220, 0.25) 0%, rgba(190, 255, 220, 0) 60%),
+            linear-gradient(180deg, #2f9e4f 0%, #1d7a3d 40%, #125c2e 100%);
+        }
+      }
+
+      .bubble {
+        position: absolute;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.75);
+        background:
+          radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 26%, rgba(255, 255, 255, 0) 55%),
+          radial-gradient(circle at 72% 80%, rgba(140, 230, 255, 0.45) 0%, rgba(140, 230, 255, 0) 60%),
+          rgba(190, 240, 255, 0.14);
+        box-shadow: inset -6px -8px 16px rgba(90, 200, 255, 0.35), inset 4px 6px 12px rgba(255, 255, 255, 0.5);
+        animation: float 7s ease-in-out infinite alternate;
+      }
+      .sparkle {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        background: rgba(255, 255, 255, 0.95);
+        clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+        animation: twinkle 3.6s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-16px); }
+      }
+      @keyframes twinkle {
+        from { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+        to { opacity: 1; transform: scale(1.1) rotate(20deg); }
+      }
+
+      .wrap {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 68px) clamp(18px, 5vw, 56px) 48px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(36px, 6vw, 80px);
+        align-items: start;
+      }
+
+      /* ---------- Intro ---------- */
+      .intro { position: sticky; top: 48px; }
+      .orb {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+        font-weight: 800;
+        font-size: 32px;
+        line-height: 1;
+        text-shadow: 0 1px 3px rgba(0, 90, 60, 0.45);
+        background:
+          radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
+          linear-gradient(160deg, #7fe36a 0%, #22c58b 48%, #0aa6c2 100%);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 24px rgba(0, 140, 110, 0.4), inset 0 -8px 14px rgba(0, 110, 120, 0.35);
+      }
+      h1 {
+        margin: 24px 0 0;
+        font-weight: 900;
+        font-size: clamp(50px, 7.5vw, 88px);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65), 0 10px 28px rgba(0, 120, 180, 0.25);
+      }
+      h1 .name {
+        background: linear-gradient(92deg, #0a8fe0 0%, #0bb5b0 55%, #35c93e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lede {
+        margin: 20px 0 0;
+        max-width: 38ch;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+        font-weight: 700;
+      }
+      .lede strong { color: var(--ink); font-weight: 900; }
+      .intro-note {
+        margin: 30px 0 0;
+        display: inline-block;
+        padding: 14px 20px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, var(--glass) 55%);
+        border: 1.5px solid var(--glass-line);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.75;
+        color: var(--ink-soft);
+      }
+      .intro-note b { color: var(--ink); font-weight: 900; }
+
+      /* ---------- Contacts window ---------- */
+      .contacts { min-width: 0; }
+      .window {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 2px solid var(--glass-line);
+        background: linear-gradient(180deg, var(--glass-strong) 0%, var(--glass) 100%);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px) saturate(1.3);
+        -webkit-backdrop-filter: blur(12px) saturate(1.3);
+      }
+      .window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 14px 10px 18px;
+        color: #ffffff;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(0, 60, 140, 0.12) 100%),
+          linear-gradient(90deg, var(--window-bar-1) 0%, var(--window-bar-2) 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 90, 160, 0.3);
+      }
+      .window-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-weight: 900;
+        font-size: clamp(13px, 3.8vw, 14.5px);
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 2px rgba(0, 60, 120, 0.55);
+      }
+      .window-btns { display: flex; gap: 6px; flex: none; }
+      .window-btns span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 24px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1;
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0, 60, 120, 0.5);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(0, 80, 160, 0.25) 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .window-btns .close {
+        background: linear-gradient(180deg, #ffb199 0%, #f2764f 48%, #e04a2a 100%);
+      }
+      .window-body { padding: clamp(16px, 3.5vw, 24px); }
+
+      /* WhatsApp hero card */
+      .wa {
+        position: relative;
+        overflow: hidden;
+        container-type: inline-size;
+        color: #ffffff;
+        border-radius: 18px;
+        padding: clamp(22px, 4vw, 30px);
+        background: linear-gradient(135deg, #12b981 0%, #0ab5a5 42%, #0a93d6 100%);
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 14px 30px rgba(0, 150, 150, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .wa::before {
+        /* glossy aqua sheen */
+        content: "";
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        top: -55%;
+        height: 85%;
+        border-radius: 50%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.08) 100%);
+        pointer-events: none;
+      }
+      .wa > * { position: relative; z-index: 1; }
+      .wa-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+      }
+      .platform {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 15.5px;
+        text-shadow: 0 1px 3px rgba(0, 90, 90, 0.4);
+      }
+      .platform svg { width: 27px; height: 27px; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 90, 90, 0.35)); }
+      .wa .tag {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.22);
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+        border-radius: 999px;
+        padding: 4px 12px;
+        white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+      .wa-number {
+        margin: 18px 0 0;
+        font-weight: 900;
+        /* scales with the card itself, so the number always fits on one line */
+        font-size: clamp(22px, 7vw, 44px);
+        font-size: clamp(18px, 11cqw, 44px);
+        letter-spacing: 0;
+        line-height: 1.1;
+        white-space: nowrap;
+        text-shadow: 0 2px 6px rgba(0, 90, 90, 0.35);
+      }
+      .wa-user {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #d8fff2;
+      }
+      .wa-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .btn-chat {
+        flex: 1 1 160px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 50px;
+        padding: 0 20px;
+        white-space: nowrap;
+        background: linear-gradient(180deg, #ffffff 0%, #e2f7ff 48%, #bdeaff 100%);
+        color: #04705e;
+        font-weight: 900;
+        font-size: 15.5px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 18px rgba(0, 100, 110, 0.35), inset 0 1px 0 #ffffff;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .btn-chat svg { width: 17px; height: 17px; transition: transform 0.15s ease; }
+      .btn-chat:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(0, 100, 110, 0.4), inset 0 1px 0 #ffffff; }
+      .btn-chat:hover svg { transform: translateX(3px); }
+      .btn-chat:active { transform: scale(0.98); }
+
+      .btn-copy {
+        flex: 1 1 160px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 0 20px;
+        white-space: nowrap;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 55%);
+        color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        border-radius: 999px;
+        font-weight: 900;
+        font-size: 14.5px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn-copy:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.22) 55%); }
+      .btn-copy:active { transform: scale(0.98); }
+      .btn-copy svg { width: 16px; height: 16px; flex: none; }
+
+      /* Contact rows as glossy glass pills */
+      .rows { margin-top: 14px; display: grid; gap: 12px; container-type: inline-size; }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px 12px 12px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, var(--glass) 55%);
+        border: 1.5px solid var(--glass-line);
+        box-shadow: 0 8px 20px rgba(0, 110, 160, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .row:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 26px rgba(0, 110, 160, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      /* modern app-icon tiles with filled brand glyphs */
+      .row-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        flex: none;
+        overflow: hidden;
+        border-radius: 16px;
+        color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 8px 16px rgba(0, 110, 160, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -8px 14px rgba(0, 40, 80, 0.22);
+      }
+      .row-icon::after {
+        /* glass gloss over the tile, keeps the frutiger feel */
+        content: "";
+        position: absolute;
+        left: -20%;
+        right: -20%;
+        top: -62%;
+        height: 95%;
+        border-radius: 50%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+        pointer-events: none;
+      }
+      .row-icon svg { position: relative; z-index: 1; width: 28px; height: 28px; filter: drop-shadow(0 2px 3px rgba(0, 40, 80, 0.35)); }
+      .icon-telegram {
+        background: linear-gradient(160deg, #4fc3f7 0%, #229ed9 52%, #1477c2 100%);
+      }
+      .icon-tiktok {
+        background: linear-gradient(160deg, #33333b 0%, #121216 58%, #050507 100%);
+      }
+      .icon-tiktok svg {
+        filter: drop-shadow(-1.6px 0 0 rgba(37, 244, 238, 0.85)) drop-shadow(1.6px 0 0 rgba(254, 44, 85, 0.85));
+      }
+      .icon-email {
+        background: linear-gradient(160deg, #ff7a66 0%, #ea4335 52%, #c5221f 100%);
+      }
+      .row-main-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 50px; border-radius: 14px; }
+      .row-main { flex: 1; min-width: 0; }
+      .row-name { display: block; font-weight: 900; font-size: 16.5px; line-height: 1.25; white-space: nowrap; }
+      .row-handle {
+        display: block;
+        margin-top: 2px;
+        /* scales with the list width, so even the email stays on one line */
+        font-size: clamp(12px, 3.6vw, 14px);
+        font-size: clamp(10.5px, 4.6cqw, 14px);
+        font-weight: 700;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      .row-arrow {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--aqua);
+        transition: transform 0.15s ease;
+      }
+      .row:hover .row-arrow { transform: translate(2px, -2px); }
+
+      .row-copy {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1.5px solid var(--glass-line);
+        border-radius: 50%;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(210, 244, 255, 0.55) 100%);
+        color: #0a7ab8;
+        box-shadow: 0 4px 10px rgba(0, 110, 160, 0.2), inset 0 1px 0 #ffffff;
+        transition: transform 0.15s ease, color 0.15s ease;
+      }
+      .row-copy:hover { color: #0a9e6e; transform: translateY(-1px); }
+      .row-copy:active { transform: scale(0.95); }
+      .row-copy svg { width: 17px; height: 17px; }
+      @media (prefers-color-scheme: dark) {
+        .row-copy { color: #8fdcff; }
+        .row { background: linear-gradient(180deg, rgba(160, 225, 255, 0.22) 0%, var(--glass) 55%); }
+        .intro-note { background: linear-gradient(180deg, rgba(160, 225, 255, 0.22) 0%, var(--glass) 55%); }
+        h1 { text-shadow: 0 2px 0 rgba(0, 40, 70, 0.5), 0 10px 28px rgba(0, 60, 100, 0.5); }
+      }
+
+      footer {
+        margin-top: clamp(44px, 7vw, 72px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 800;
+        color: #ffffff;
+        text-shadow: 0 1px 4px rgba(0, 90, 40, 0.55);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        background: linear-gradient(180deg, #2ec4b6 0%, #0a93d6 100%);
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 14.5px;
+        padding: 13px 22px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 12px 26px rgba(0, 110, 150, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 10;
+        max-width: calc(100vw - 40px);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- Responsive: tablet, phone, small phone, wide screens ---------- */
+      @media (min-width: 1400px) {
+        .wrap { max-width: 1200px; }
+      }
+      @media (max-width: 900px) {
+        .grid { grid-template-columns: 1fr; gap: 34px; }
+        .intro { position: static; }
+        .lede { font-size: 16px; max-width: 52ch; }
+        .intro-note { display: none; }
+      }
+      @media (max-width: 560px) {
+        .wrap { padding: 26px 14px 40px; }
+        .orb { width: 56px; height: 56px; font-size: 28px; }
+        h1 { margin-top: 18px; font-size: clamp(42px, 13vw, 58px); }
+        .lede { margin-top: 14px; font-size: 15.5px; }
+        .window { border-radius: 20px; }
+        .window-bar { padding: 9px 10px 9px 14px; gap: 10px; }
+        .window-btns { gap: 5px; }
+        .window-btns span { width: 23px; height: 22px; font-size: 12px; }
+        .window-body { padding: 12px; }
+        .wa { padding: 20px 18px; border-radius: 16px; }
+        .wa .tag { padding: 3px 10px; font-size: 12px; }
+        .wa-number { margin-top: 14px; }
+        .wa-actions { gap: 9px; margin-top: 20px; }
+        .btn-chat, .btn-copy { min-height: 48px; padding: 0 16px; font-size: 14.5px; }
+        .rows { gap: 10px; margin-top: 10px; }
+        .row { gap: 10px; padding: 10px; border-radius: 18px; }
+        .row-main-link { gap: 11px; min-height: 46px; }
+        .row-icon { width: 46px; height: 46px; border-radius: 14px; }
+        .row-icon svg { width: 25px; height: 25px; }
+        .row-name { font-size: 15.5px; }
+        .row-arrow { display: none; }
+        .row-copy { width: 42px; height: 42px; }
+        footer { justify-content: center; text-align: center; }
+      }
+      @media (max-width: 380px) {
+        .wrap { padding-inline: 12px; }
+        .window-body { padding: 10px; }
+        .wa { padding: 18px 16px; }
+        .platform { font-size: 15px; }
+        .platform svg { width: 24px; height: 24px; }
+        .row { padding: 9px; }
+        .row-icon { width: 42px; height: 42px; border-radius: 13px; }
+        .row-icon svg { width: 23px; height: 23px; }
+        .row-copy { width: 40px; height: 40px; }
+      }
+      @media (max-width: 340px) {
+        /* fold / very narrow screens: let long handles wrap instead of clipping */
+        .window-title { font-size: 12.5px; }
+        .row-handle { white-space: normal; overflow-wrap: anywhere; }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .intro { position: static; }
+        .wrap { padding-top: 28px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <span class="bubble" style="width:120px;height:120px;left:4%;top:16%"></span>
+      <span class="bubble" style="width:56px;height:56px;left:14%;top:58%;animation-delay:-2s"></span>
+      <span class="bubble" style="width:84px;height:84px;right:6%;top:12%;animation-delay:-4s"></span>
+      <span class="bubble" style="width:40px;height:40px;right:16%;top:44%;animation-delay:-1s"></span>
+      <span class="bubble" style="width:64px;height:64px;left:44%;top:6%;animation-delay:-3s"></span>
+      <span class="bubble" style="width:34px;height:34px;left:30%;top:78%;animation-delay:-5s"></span>
+      <span class="sparkle" style="left:22%;top:10%"></span>
+      <span class="sparkle" style="right:24%;top:26%;width:16px;height:16px;animation-delay:-1.4s"></span>
+      <span class="sparkle" style="left:8%;top:40%;width:15px;height:15px;animation-delay:-2.2s"></span>
+    </div>
+
+    <div class="wrap">
+      <main class="grid">
+        <section class="intro">
+          <span class="orb" aria-hidden="true">葵</span>
+          <h1>Halo,<br />aku <span class="name">Aoi</span>.</h1>
+          <p class="lede">
+            Mau chat, tanya-tanya, atau sekadar say hi — <strong>pilih aja lewat mana</strong>.
+            Semua kontakku ada di sini, tinggal tap.
+          </p>
+          <p class="intro-note">
+            WhatsApp <b>@aoikun02</b><br />
+            Telegram <b>@aoiikunn</b> · TikTok <b>@aoiikun02</b>
+          </p>
+        </section>
+
+        <section class="contacts" aria-label="Daftar kontak Aoi">
+          <div class="window">
+            <div class="window-bar">
+              <span class="window-title">kontak_aoi — hubungi aku</span>
+              <span class="window-btns" aria-hidden="true">
+                <span>–</span><span>▢</span><span class="close">✕</span>
+              </span>
+            </div>
+            <div class="window-body">
+              <div class="wa">
+                <div class="wa-top">
+                  <span class="platform">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                    </svg>
+                    WhatsApp
+                  </span>
+                  <span class="tag">Aoi [葵]</span>
+                </div>
+                <p class="wa-number">0858-5754-7049</p>
+                <p class="wa-user">username @aoikun02</p>
+                <div class="wa-actions">
+                  <a class="btn-chat" href="https://wa.me/6285857547049" target="_blank" rel="noopener">
+                    Chat sekarang
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                  <button class="btn-copy" type="button" data-copy="0858-5754-7049" data-label="Nomor WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" />
+                    </svg>
+                    Salin nomor
+                  </button>
+                </div>
+              </div>
+
+              <div class="rows">
+                <div class="row">
+                  <a class="row-main-link" href="https://t.me/aoiikunn" target="_blank" rel="noopener" aria-label="Telegram Aoi, @aoiikunn">
+                    <span class="row-icon icon-telegram" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                      </svg>
+                    </span>
+                    <span class="row-main">
+                      <span class="row-name">Telegram</span>
+                      <span class="row-handle">t.me/aoiikunn</span>
+                    </span>
+                    <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                  <button class="row-copy" type="button" data-copy="https://t.me/aoiikunn" data-label="Link Telegram" aria-label="Salin link Telegram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="row">
+                  <a class="row-main-link" href="https://www.tiktok.com/@aoiikun02" target="_blank" rel="noopener" aria-label="TikTok Aoi, @aoiikun02">
+                    <span class="row-icon icon-tiktok" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                      </svg>
+                    </span>
+                    <span class="row-main">
+                      <span class="row-name">TikTok</span>
+                      <span class="row-handle">@aoiikun02</span>
+                    </span>
+                    <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                  <button class="row-copy" type="button" data-copy="@aoiikun02" data-label="Username TikTok" aria-label="Salin username TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="row">
+                  <a class="row-main-link" href="mailto:aoiikunn02@gmail.com" aria-label="Email Aoi, aoiikunn02@gmail.com">
+                    <span class="row-icon icon-email" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+                      </svg>
+                    </span>
+                    <span class="row-main">
+                      <span class="row-name">Email</span>
+                      <span class="row-handle">aoiikunn02@gmail.com</span>
+                    </span>
+                    <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                  <button class="row-copy" type="button" data-copy="aoiikunn02@gmail.com" data-label="Alamat email" aria-label="Salin alamat email">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Aoi [葵]</span>
+        <span>sampai ketemu di chat</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById("toast");
+        var timer = null;
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            toast.classList.remove("show");
+          }, 2200);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy");
+            var label = btn.getAttribute("data-label") || "Kontak";
+            function done(ok) {
+              showToast(ok ? label + " tersalin" : "Gagal menyalin — catat manual ya: " + text);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(
+                function () { done(true); },
+                function () { done(fallbackCopy(text)); }
+              );
+            } else {
+              done(fallbackCopy(text));
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
